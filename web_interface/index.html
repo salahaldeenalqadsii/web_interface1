@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الري الذكي | Smart Irrigation System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🌱</span>
+                <h1>الري الذكي</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                    <span>📊</span> لوحة التحكم
+                </a>
+                <a href="#nodes" class="nav-item" data-page="nodes">
+                    <span>📡</span> العقد
+                </a>
+                <a href="#sensors" class="nav-item" data-page="sensors">
+                    <span>🌡️</span> المستشعرات
+                </a>
+                <a href="#irrigation" class="nav-item" data-page="irrigation">
+                    <span>💧</span> الري
+                </a>
+                <a href="#analytics" class="nav-item" data-page="analytics">
+                    <span>📈</span> التحليلات
+                </a>
+                <a href="#settings" class="nav-item" data-page="settings">
+                    <span>⚙️</span> الإعدادات
+                </a>
+            </nav>
+            <div class="user-info">
+                <span class="user-name">المسؤول</span>
+                <span class="user-role">مدير النظام</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h2 id="page-title">لوحة التحكم</h2>
+                <div class="header-actions">
+                    <button class="btn btn-icon" id="refresh-btn">🔄</button>
+                    <button class="btn btn-icon" id="notifications-btn">🔔</button>
+                    <div class="status-indicator online">
+                        <span class="status-dot"></span>
+                        <span>متصل</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page active">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📡</div>
+                        <div class="stat-info">
+                            <h3>العقد النشطة</h3>
+                            <p class="stat-value" id="active-nodes">5</p>
+                            <span class="stat-change positive">+2 هذا الشهر</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💧</div>
+                        <div class="stat-info">
+                            <h3>استهلاك المياه اليوم</h3>
+                            <p class="stat-value" id="water-usage">125.5 <small>لتر</small></p>
+                            <span class="stat-change positive">-15% عن الأمس</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🌡️</div>
+                        <div class="stat-info">
+                            <h3>متوسط الرطوبة</h3>
+                            <p class="stat-value" id="avg-moisture">45.2%</p>
+                            <span class="stat-change neutral">مستقر</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⚠️</div>
+                        <div class="stat-info">
+                            <h3>التنبيهات</h3>
+                            <p class="stat-value" id="alerts-count">3</p>
+                            <span class="stat-change negative">تحتاج مراجعة</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>رطوبة التربة - آخر 24 ساعة</h3>
+                        <canvas id="moisture-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>استهلاك المياه - آخر 7 أيام</h3>
+                        <canvas id="water-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Nodes Status -->
+                <div class="section">
+                    <h3>حالة العقد</h3>
+                    <div class="nodes-grid" id="nodes-status">
+                        <!-- Node cards will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nodes Page -->
+            <div id="nodes-page" class="page">
+                <div class="section">
+                    <div class="section-header">
+                        <h3>إدارة العقد</h3>
+                        <button class="btn btn-primary" id="add-node-btn">+ إضافة عقدة</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="nodes-table">
+                            <thead>
+                                <tr>
+                                    <th>المعرف</th>
+                                    <th>MAC Address</th>
+                                    <th>الموقع</th>
+                                    <th>الحالة</th>
+                                    <th>آخر اتصال</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Rows will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sensors Page -->
+            <div id="sensors-page" class="page">
+                <div class="section">
+                    <h3>قراءات المستشعرات</h3>
+                    <div class="sensors-grid" id="sensors-grid">
+                        <!-- Sensor cards will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Irrigation Page -->
+            <div id="irrigation-page" class="page">
+                <div class="section">
+                    <h3>جدولة الري</h3>
+                    <div class="irrigation-controls">
+                        <div class="control-card">
+                            <h4>ري يدوي</h4>
+                            <select id="irrigation-node">
+                                <option value="">اختر العقدة</option>
+                            </select>
+                            <input type="number" id="irrigation-amount" placeholder="كمية المياه (لتر)">
+                            <button class="btn btn-primary" id="start-irrigation">بدء الري</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="irrigation-history">
+                            <thead>
+                                <tr>
+                                    <th>العقدة</th>
+                                    <th>النوع</th>
+                                    <th>الكمية</th>
+                                    <th>المدة</th>
+                                    <th>الوقت</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Rows will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Page -->
+            <div id="analytics-page" class="page">
+                <div class="section">
+                    <h3>التحليلات والتقارير</h3>
+                    <div class="charts-grid">
+                        <div class="chart-card wide">
+                            <h3>تحليل استهلاك المياه الشهري</h3>
+                            <canvas id="monthly-chart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>توزيع أنواع التربة</h3>
+                            <canvas id="soil-chart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>كفاءة العقد</h3>
+                            <canvas id="efficiency-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings-page" class="page">
+                <div class="section">
+                    <h3>إعدادات النظام</h3>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label>عتبة الرطوبة المنخفضة (%)</label>
+                            <input type="number" id="moisture-low" value="25">
+                        </div>
+                        <div class="form-group">
+                            <label>عتبة الرطوبة المرتفعة (%)</label>
+                            <input type="number" id="moisture-high" value="80">
+                        </div>
+                        <div class="form-group">
+                            <label>مدة الري الافتراضية (دقيقة)</label>
+                            <input type="number" id="irrigation-duration" value="15">
+                        </div>
+                        <div class="form-group">
+                            <label>فترة القراءة (ثانية)</label>
+                            <input type="number" id="reading-interval" value="30">
+                        </div>
+                        <button class="btn btn-primary" id="save-settings">حفظ الإعدادات</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

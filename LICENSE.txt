@@ -1,0 +1,43 @@
+MIT License
+
+Copyright (c) 2024 Smart Irrigation System
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+ترخيص MIT
+
+حقوق النشر (c) 2024 نظام الري الذكي
+
+يُمنح إذن، مجاناً، لأي شخص يحصل على نسخة من هذا البرنامج والملفات المرتبطة به
+("البرنامج")، للتعامل في البرنامج دون قيود، بما في ذلك على سبيل المثال لا الحصر
+حقوق الاستخدام والنسخ والتعديل والدمج والنشر والتوزيع والترخيص الفرعي و/أو بيع
+نسخ من البرنامج، والسماح للأشخاص الذين يحصلون على البرنامج بالقيام بذلك،
+بشرط الشروط التالية:
+
+يجب تضمين إشعار حقوق النشر أعلاه وإشعار هذا الإذن في جميع النسخ أو الأجزاء
+الجوهرة من البرنامج.
+
+يُقدم البرنامج "كما هو"، دون أي ضمان من أي نوع، صريحاً كان أو ضمنياً، بما في
+ذلك على سبيل المثال لا الحصر ضمانات القابلية للتسويق والملاءمة لغرض معين وعدم
+الانتهاك. وفي أي حال من الأحوال لا يكون المؤلفون أو حاملو حقوق النشر مسؤولين عن
+أي مطالبة أو أضرار أو مسؤولية أخرى، سواء في إطار عقد أو ضرر أو غير ذلك،
+ناشئة عن أو خارجة عن أو فيما يتعلق بالبرنامج أو الاستخدام أو التعاملات الأخرى
+في البرنامج.
